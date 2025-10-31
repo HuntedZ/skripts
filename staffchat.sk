@@ -1,0 +1,33 @@
+command /sc:
+	permission: sc.join
+	trigger:
+		if {sc.%player%} is not set:
+			set {sc.%player%} to true
+		
+		if {sc.%player%} is false:
+			set {sc.%player%} to true
+			send "&aJoined the &9&l[ꜱᴛᴀꜰꜰ] &achat"
+		else:
+			set {sc.%player%} to false
+			send "&cLeft the &9&l[ꜱᴛᴀꜰꜰ] &cchat"
+
+command /forceleavestaffchat [<offlineplayer>]:
+	permission: sc.flsc
+	aliases: /forceleavesc, /flsc
+	trigger:
+		set {sc.%arg 1%} to false
+		
+command /forceenterstaffchat [<offlineplayer>]:
+	permission: sc.fesc
+	aliases: /forceentersc, /fesc
+	trigger:
+		set {sc.%arg 1%} to true
+
+on chat:
+	if {sc.%player%} is true:
+		cancel event
+		set {_prefix} to colored (player's prefix).replaceAll("&#([a-fA-F0-9]{6})", "<#$1>")
+		set {_player} to player
+		loop all players:
+			if loop-player has permission "sc.view":
+				send "&9&l[ꜱᴛᴀꜰꜰ]&r %{_prefix}%%{_player}%&f: <##5AAEB2>%message%" to loop-player

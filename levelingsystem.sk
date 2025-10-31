@@ -1,0 +1,223 @@
+#====================================================
+#				  Leveling System
+#				  Made By: Hunted
+#====================================================
+
+#On Join Area
+
+on join:
+	if {level.%player%} is not set:
+		set {level.%player%} to 1
+		set {xp.%player%} to 0
+		set {maxxp.%player%} to 100
+	if {prestige.%player%} is not set:
+		set {prestige.%player%} to 0
+		set {requiredprestige.%player%} to 10
+		set {xpmulti.%player%} to 1
+	if {assentions.%player%} is not set:
+		set {assentions.%player%} to 0
+		set {requiredaccend.%player%} to 20
+
+#Oh fuck something broke area
+
+command /resetlevelsystem:
+	permission: op
+	trigger:
+		set {level.%player%} to 1
+		set {xp.%player%} to 0
+		set {prestige.%player%} to 0
+		set {maxxp.%player%} to 100
+		set {xpmulti.%player%} to 1
+		set {requiredprestige.%player%} to 10
+		set {assentions.%player%} to 0
+		set {requiredaccend.%player%} to 20
+
+#Check Levels Area
+
+command /level:
+	trigger:
+		send "&a%player%'s stats"
+		send "&7========================="
+		send "&b&lLevel: %{level.%player%}%"
+		send "&9&lXP: %{xp.%player%}% / %{maxxp.%player%}%"
+		send "&d&lPrestige: %{prestige.%player%}%"
+		send "&f&lAssentions: %{assentions.%player%}%"
+
+command /checklevel [<offlineplayer>]:
+	trigger:
+		send "&a%arg 1%'s stats"
+		send "&7========================="
+		send "&b&lLevel: %{level.%arg 1%}%"
+		send "&9&lXP: %{xp.%arg 1%}% / %{maxxp.%arg 1%}%"
+		send "&d&lPrestige: %{prestige.%arg 1%}%"
+		send "&f&lAssentions: %{assentions.%arg 1%}%"
+
+command /claimlevel:
+	permission: op
+	trigger:
+		set metadata tag "Levels" of player to chest inventory with 3 rows named "&a&lLevels"
+		open (metadata tag "Levels" of player) to player
+
+#Random Shit Area
+
+on block break:
+	if event-block is coal ore:
+		set {xp.%player%} to {xp.%player%} + 1 * {xpmulti.%player%}
+		set {addedxp.%player%} to 1 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is coal block:
+		set {xp.%player%} to {xp.%player%} + 3 * {xpmulti.%player%}
+		set {addedxp.%player%} to 3 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is iron ore:
+		set {xp.%player%} to {xp.%player%} + 4 * {xpmulti.%player%}
+		set {addedxp.%player%} to 4 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is iron block:
+		set {xp.%player%} to {xp.%player%} + 6 * {xpmulti.%player%}
+		set {addedxp.%player%} to 6 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is gold ore:
+		set {xp.%player%} to {xp.%player%} + 7 * {xpmulti.%player%}
+		set {addedxp.%player%} to 7 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is gold block:
+		set {xp.%player%} to {xp.%player%} + 9 * {xpmulti.%player%}
+		set {addedxp.%player%} to 9 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+		
+	if event-block is emerald ore:
+		set {xp.%player%} to {xp.%player%} + 10 * {xpmulti.%player%}
+		set {addedxp.%player%} to 10 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is emerald block:
+		set {xp.%player%} to {xp.%player%} + 12 * {xpmulti.%player%}
+		set {addedxp.%player%} to 12 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is diamond ore:
+		set {xp.%player%} to {xp.%player%} + 13 * {xpmulti.%player%}
+		set {addedxp.%player%} to 13 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is diamond block:
+		set {xp.%player%} to {xp.%player%} + 15 * {xpmulti.%player%}
+		set {addedxp.%player%} to 15 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is obsidian:
+		set {xp.%player%} to {xp.%player%} + 16 * {xpmulti.%player%}
+		set {addedxp.%player%} to 16 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is crying obsidian:
+		set {xp.%player%} to {xp.%player%} + 18 * {xpmulti.%player%}
+		set {addedxp.%player%} to 18 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+	
+	if event-block is command block:
+		set {xp.%player%} to {xp.%player%} + 50000 * {xpmulti.%player%}
+		set {addedxp.%player%} to 50000 * {xpmulti.%player%}
+		send action bar "&3+ %{addedxp.%player%}% &3(%{xp.%player%}% / %{maxxp.%player%}%)" to player
+
+#Leveling System
+
+every 1 tick:
+	loop all players:
+		if {xp.%loop-player%} >= {maxxp.%loop-player%}:
+			set {level.%loop-player%} to {level.%loop-player%} + 1
+			set {xp.%loop-player%} to {xp.%loop-player%} - {maxxp.%loop-player%}
+			set {maxxp.%loop-player%} to {maxxp.%loop-player%} + 100
+			send "&3[Level] &bYou reached level %{level.%loop-player%}%" to loop-player
+			stop
+			
+#Prestige Area
+
+command /prestige:
+	trigger:
+		if {level.%player%} >= {requiredprestige.%player%}:
+			set {prestige.%player%} to {prestige.%player%} + 1
+			set {xpmulti.%player%} to {xpmulti.%player%} + 1
+			set {requiredprestige.%player%} to {requiredprestige.%player%} + 10
+			set {level.%player%} to 1
+			set {xp.%player%} to 0
+			set {maxxp.%player%} to 100
+			set {rankcoins.%player%} to {rankcoins.%player%} + 1
+			send "&3[Level] &dYou have reached prestige %{prestige.%player%}%"
+		else:
+			send "&3[Level] &c✘ | You may not prestige"
+
+#Accentions Area
+
+command /accend:
+	trigger:
+		if {prestige.%player%} >= {requiredaccend.%player%}:
+			send "&3[Level] &bAre you sure you want to accend?"
+			send "<command:/accendyes>&aYes<reset> <command:/accendno>&cNo<reset>"
+		else:
+			send "&3[Level] &c✘ | Too low level to accend"
+			
+command /accendyes:
+	trigger:
+		if {prestige.%player%} >= {requiredaccend.%player%}:
+			set {level.%player%} to 1
+			set {xp.%player%} to 0
+			set {prestige.%player%} to {prestige.%player%} - {requiredaccend.%player%}
+			set {maxxp.%player%} to 100
+			set {xpmulti.%player%} to 1
+			set {requiredprestige.%player%} to 10
+			set {assentions.%player%} to {assentions.%player%} + 1
+			set {requiredaccend.%player%} to {requiredaccend.%player%} + 20
+			send "&3[Level] &6[Global] &f%player% has accended to accention %{assentions.%player%}%" to all players
+		else:
+			send "&3[Level] &c✘ | No access"
+
+command /accendno:
+	trigger:
+		send "&3[Level] &cExecute code: No_Accend"
+
+#Op Commands Area
+
+command /setxp [<offlineplayer>] [<number>]:
+	permission: op
+	trigger:
+		set {xp.%arg 1%} to arg 2
+
+command /resetxp [<offlineplayer>]:
+	permission: op
+	trigger:
+		set {xp.%arg 1%} to 0
+
+command /setlevel [<offlineplayer>] [<number>]:
+	permission: op
+	trigger:
+		set {xp.%arg 1%} to 100 * arg 2
+		set {level.%arg 1%} to arg 2
+
+command /resetlevel [<offlineplayer>]:
+	permission: op
+	trigger:
+		set {xp.%arg 1%} to 0
+		set {maxxp.%arg 1%} to 100
+		set {level.%arg 1%} to 1
+
+command /setprestige [<offlineplayer>] [<number>]:
+	permission: op
+	trigger:
+		set {prestige.%arg 1%} to arg 2
+		set {xpmulti.%arg 1%} to 1 * arg 2
+
+command /resetprstige [<offlineplayer>]:
+	permission: op
+	trigger:
+		set {prestige.%arg 1%} to 0
+		set {requiredprestige.%arg 1%} to 10
+		set {xpmulti.%arg 1%} to 1
+		send "&3[Level] &dYour prestige has been reset by %player%" to arg 1
+		send "&3[Level] &dYou reset %arg 1%'s prestige" to player

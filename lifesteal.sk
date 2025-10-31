@@ -1,0 +1,100 @@
+on join:
+  while player is online:
+    if player's max health < 1:
+      if {unbanned.%player%} is true:
+        set player's max health to 5
+        set {unbanned.%player%} to false
+      else:
+        execute console command "/ban %player% you have lost all your health"
+        add player to {banlist::*}
+    wait 1 second
+
+on death of a player:
+  if attacker is a player:
+    set victim's max health to victim's max health - 1
+    set attacker's max health to attacker's max health + 1
+  else:
+    set victim's max health to victim's max health - 1
+  
+
+on right click with beacon:
+  if name of the tool of the player is "&b&lRevive Beacon":
+    remove 1 beacon named "&b&lRevive Beacon" from player
+    set metadata tag "RevivePlayers" of player to chest inventory with 6 rows named "&b&lRevive Players"
+    set {openslot} to 0
+    loop {banlist::*}:
+      set slot {openslot} of metadata tag "RevivePlayers" of player to skull of loop-value named "%loop-value%"
+      set {openslot} to {openslot} + 1
+    open (metadata tag "RevivePlayers" of player) to player
+
+command /resetrevive:
+  permission: op
+  trigger:
+    set {revive.%player%} to false
+
+command /addbanlist [<offlineplayer>]:
+  permission: op
+  trigger:
+    add arg 1 to {banlist::*}
+    send "&aAdded %arg 1% to ban list"
+
+on inventory click:
+  event-inventory = metadata tag "RevivePlayers" of player:
+    if event-slot is air:
+      cancel event
+    else:
+      cancel event
+      set {reviveplayer.%player%} to name of item
+      set {reviveplayer2.%player%} to offlineplayer("%{reviveplayer.%player%}%")
+      set {unbanned.%{reviveplayer2.%player%}%} to true
+      execute console command "/unban %{reviveplayer.%player%}%"
+      set {reviveplayer2.%player%}'s max health to 5
+      remove {reviveplayer.%player%} from {banlist::*}
+      set {removeslots} to 54
+      loop 55 times:
+        set slot {removeslots} of metadata tag "RevivePlayers" of player to air
+        set {removeslots} to {removeslots} - 1 
+      set {openslot} to 0
+      loop {banlist::*}:
+        set slot {openslot} of metadata tag "RevivePlayers" of player to skull of loop-value named "%loop-value%"
+        set {openslot} to {openslot} + 1
+
+command /withdraw [<number>]:
+  trigger:
+    if player's max health < arg 1:
+      send "&cYou do not have enough hearts to withdraw!"
+    else:
+      loop arg 1 times:
+        give 1 red dye named "<##CA0000>&lʜ<##D70015>&lᴇ<##E5002A>&lᴀ<##F2003E>&lʀ<##FF0053>&lᴛ" to player
+        set player's max health to player's max health - 1
+
+on right click with red dye:
+  if "%name of player's tool%" is "<##CA0000>&lʜ<##D70015>&lᴇ<##E5002A>&lᴀ<##F2003E>&lʀ<##FF0053>&lᴛ":
+    if player's max health >= 50:
+      send "&cYou may not redeem more then 50 hearts" to player
+    else:
+      send "&aRedeemed 1 heart" to player
+      set player's max health to player's max health + 1
+      remove 1 red dye named "<##CA0000>&lʜ<##D70015>&lᴇ<##E5002A>&lᴀ<##F2003E>&lʀ<##FF0053>&lᴛ" from player
+
+# Op Commands
+
+command /resetmaxhealth [<offlineplayer>]:
+  permission: op
+  trigger:
+    if arg 1 is not set:
+      send "&cYou need to specify a player"
+    else:
+      send "&aReset %arg 1%'s max health"
+      set arg 1's max health to 10
+
+command /purgebanlist:
+  permission: op
+  trigger:
+    set {count} to 0
+    loop {banlist::*}:
+      execute console command "/unban %loop-value%"
+      set {count} to {count} + 1
+      remove loop-value from {banlist::*}
+    send "&aPurged %{count}% users from ban list"
+    delete {count}

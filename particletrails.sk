@@ -1,0 +1,123 @@
+command /resetaura:
+	permission: op
+	trigger:
+		set {ashaura.%player%} to false
+		set {cheeryarua.%player%} to false
+
+command /cosmetics:
+	trigger:
+		set metadata tag "ParticleGui" of player to chest inventory with 3 rows named "&a&lParticles"
+		set slot 11 of metadata tag "ParticleGui" of player to blaze rod named "&6&lTrails" with lore "&aClick me to equip trails"
+		set slot 13 of metadata tag "ParticleGui" of player to ender pearl named "&5&lAuras" with lore "&aClick me to equip auras"
+		open (metadata tag "ParticleGui" of player) to player
+
+on inventory click:
+	event-inventory = metadata tag "ParticleGui" of player:
+		cancel event
+		event-slot = 11:
+			set metadata tag "TrailGui" of player to chest inventory with 3 rows named "&6&lTrails"
+			if {bubble.%player%} is true:
+				set slot 1 of metadata tag "TrailGui" of player to end rod named "&f&lEnd Rod Trail" with lore "&cPress to unequip"
+			else:
+				set slot 1 of metadata tag "TrailGui" of player to end rod named "&f&lEnd Rod Trail" with lore "&aPress to equip"
+			if {water.%player%} is true:
+				set slot 0 of metadata tag "TrailGui" of player to water bucket named "&9&lWater Trail" with lore "&cPress to unequip"
+			else:
+				set slot 0 of metadata tag "TrailGui" of player to water bucket named "&9&lWater Trail" with lore "&aPress to equip"
+			open (metadata tag "TrailGui" of player) to player
+		
+		event-slot = 13:
+			set metadata tag "AuraGui" of player to chest inventory with 3 rows named "&5&lAuras"
+			if {cheeryaura.%player%} is true:
+				set slot 0 of metadata tag "AuraGui" of player to cherry leaves named "<##FF00E4>&lCherry Aura" with lore "&cPress to unequip"
+			else:
+				set slot 0 of metadata tag "AuraGui" of player to cherry leaves named "<##FF00E4>&lCherry Aura" with lore "&aPress to equip"
+			
+			if {ashaura.%player%} is false:
+				set slot 1 of metadata tag "AuraGui" of player to black dye named "&0&lAsh Aura" with lore "&aPress to equip"
+			else:
+				set slot 1 of metadata tag "AuraGui" of player to black dye named "&0&lAsh Aura" with lore "&cPress to unequip"
+			
+			open (metadata tag "AuraGui" of player) to player
+
+on inventory click:
+	event-inventory = metadata tag "AuraGui" of player:
+		cancel event
+		event-slot = 0:
+
+			if {cheeryaura.%player%} is true:
+				set {cheeryaura.%player%} to false
+				send "&cUnequiped Cherry Aura"
+				set slot 0 of metadata tag "AuraGui" of player to cherry leaves named "<##FF00E4>&lCherry Aura" with lore "&aPress to equip"
+			else:
+				set {cheeryaura.%player%} to true
+				send "&aEquiped Cherry Aura"
+				set slot 0 of metadata tag "AuraGui" of player to cherry leaves named "<##FF00E4>&lCherry Aura" with lore "&cPress to unequip"
+				
+				set {_loc} to player's location
+				set {_shapes::helix} to a helix with radius 1, height 1, and winding rate of 1
+				set offset vector of {_shapes::helix} to vector(0, 1, 0)
+				create new custom cherry leaves particle:
+					count: 0
+					force: true
+				set {a} to last created particle
+				set particle of {_shapes::helix} to {a}
+				
+				while {cheeryaura.%player%} is true:
+					set {_loc} to player's location
+					rotate shapes {_shapes::helix} around vector(0, 1, 0) by 9 degrees
+					draw shapes {_shapes::helix} at {_loc}
+					wait 2 tick
+					
+		event-slot = 1:
+			if {ashaura.%player%} is true:
+				set {ashaura.%player%} to false
+				send "&cUnequiped Ash Aura"
+				set slot 1 of metadata tag "AuraGui" of player to black dye named "&0&lAsh Aura" with lore "&aPress to equip"
+			else:
+				set {cheeryaura.%player%} to false
+				set {ashaura.%player%} to true
+				set slot 0 of metadata tag "AuraGui" of player to cherry leaves named "<##FF00E4>&lCherry Aura" with lore "&aPress to equip"
+				set slot 1 of metadata tag "AuraGui" of player to black dye named "&0&lAsh Aura" with lore "&cPress to unequip"
+				send "&aEqupied Ash Aura"
+				
+				set {_shapes::star} to a star with 5 points, inner radius 1, and outer radius 2
+				set offset vector of {_shapes::star} to vector(0, 1, 0)
+				set particle of {_shapes::star} to ash
+				
+				while {ashaura.%player%} is true:
+					draw shapes {_shapes::star} at player
+					rotate shapes {_shapes::star} around y axis by 9 degrees
+					wait 2 tick
+
+on inventory click:
+	event-inventory = metadata tag "TrailGui" of player:
+		cancel event
+		event-slot = 0:
+			if {water.%player%} is true:
+				set {water.%player%} to false
+				send "&cUnequiped Water Trail"
+				set slot 0 of metadata tag "TrailGui" of player to water bucket named "&9&lWater Trail" with lore "&aPress to equip"
+			else:
+				set {water.%player%} to true
+				send "&aEquiped Water Trail"
+				set slot 0 of metadata tag "TrailGui" of player to water bucket named "&9&lWater Trail" with lore "&cPress to unequip"
+			
+		event-slot = 1:
+			if {bubble.%player%} is true:
+				set {bubble.%player%} to false
+				send "&cUnequiped End Rod Trail"
+				set slot 1 of metadata tag "TrailGui" of player to end rod named "&f&lEnd Rod Trail" with lore "&aPress to equip"
+			else:
+				set {bubble.%player%} to true
+				set {water.%player%} to false
+				send "&aEquiped End Rod Trail"
+				set slot 1 of metadata tag "TrailGui" of player to end rod named "&f&lEnd Rod Trail" with lore "&cPress to unequip"
+
+on player move:
+	loop all players:
+		if event-entity is loop-player:
+			if {water.%player%} is true:
+				play 20 water drop at player's location
+			if {bubble.%player%} is true:
+				play 20 end rod at player's location

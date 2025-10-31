@@ -1,0 +1,52 @@
+on load:
+  if {sr3} is not set:
+    set {sr3} to 0
+
+every 1 second:
+  loop all players:
+    if loop-player is in region "sr3":
+      if {insr3.%loop-player%} is not set:
+        add 1 to {sr3}
+        set {insr3.%loop-player%} to true
+
+    else:
+      if {insr3.%loop-player%} is true:
+        delete {insr3.%loop-player%}
+        remove 1 from {sr3}
+
+command /resetsr3:
+  permission: op
+  trigger:
+    delete {sr3}
+    execute console command "sk reload /shulker rooms/sr3.sk"
+
+on right click:
+  if player is in region "sr3door2":
+    if {sr3} > 0:
+      send "&d[SR] &c&lYou may not enter &b&lShulker Room 3 &c&lat this time" to player
+    else:
+
+    
+      if "%event-block%" contains "waxed copper grate":
+        loop blocks in the region "sr3door":
+          clear the loop-block
+
+        wait 1 second
+
+        loop blocks in the region "sr3door":
+          if "%location of loop-block%" contains "x: -567.5, y: -57.5, z: -2.5":
+            set loop-block to waxed copper grate
+          else:
+            set loop-block to copper grate
+  else if player is in region "sr3door3":
+    if "%event-block%" contains "waxed copper grate":
+      loop blocks in the region "sr3door":
+        clear the loop-block
+
+      wait 1 second
+
+      loop blocks in the region "sr3door":
+        if "%location of loop-block%" contains "x: -567.5, y: -57.5, z: -2.5":
+          set loop-block to waxed copper grate
+        else:
+          set loop-block to copper grate

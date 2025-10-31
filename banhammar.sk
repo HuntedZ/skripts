@@ -1,0 +1,3 @@
+on damage of a player:
+  if "%name of attacker's tool%" is "&cBan Hammar (Fuck you :D)":
+    execute console command "/ban %victim%"

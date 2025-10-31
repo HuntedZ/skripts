@@ -1,0 +1,12 @@
+while true:
+    wait 2 hours
+    execute console command "//pos1 19894,237,6941"
+    execute console command "//pos2 20028,277,7103"
+    execute console command "//set air"
+
+command /clearmap:
+    permission: op
+    trigger:
+        execute console command "//pos1 19894,237,6941"
+        execute console command "//pos2 20028,277,7103"
+        execute console command "//set air"

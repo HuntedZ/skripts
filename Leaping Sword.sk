@@ -1,0 +1,24 @@
+on right click:
+    if "%name of player's tool%" is "&eʟᴇᴀᴘɪɴɢ ᴅᴀɢɢᴇʀ &7(ʀɪɢʜᴛ ᴄʟɪᴄᴋ ᴛᴏ ʟᴇᴀᴘ)":
+        if {cooldown.%player%} is set:
+            send "&4ᴏɴ ᴄᴏᴏʟᴅᴏᴡɴ ꜰᴏʀ 15 ꜱᴇᴄ" to player
+        else:
+            push player forward at speed 2
+            set {cooldown.%player%} to 3
+            damage player's held item by 203.1
+            set {nopearl::%player's uuid%} to true
+            wait 5 seconds
+            set {nopearl::%player's uuid%} to false
+
+
+every 1 second:
+    loop all players:
+        if {cooldown.%loop-player%} > 0:
+            set {cooldown.%loop-player%} to {cooldown.%loop-player%} - 1
+        else:
+            delete {cooldown.%loop-player%}
+
+on rightclick with ender pearl:
+    if {nopearl::%player's uuid%} is true:
+        send "&7You are currently on cooldown because you just used a leaping sword!" to player
+        cancel event

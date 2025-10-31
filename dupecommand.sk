@@ -1,0 +1,24 @@
+command /dupe:
+  trigger:
+    if "%name of player's tool%" is "<##CA0000>&lʜ<##D70015>&lᴇ<##E5002A>&lᴀ<##F2003E>&lʀ<##FF0053>&lᴛ":
+      send "<##CA0000>A <##CD0004>f<##CE0006>o<##CF0009>r<##D1000B>c<##D2000D>e <##D50011>i<##D60013>s <##D90017>s<##DA001A>t<##DC001C>o<##DD001E>p<##DE0020>p<##E00022>i<##E10024>n<##E20026>g <##E5002B>y<##E7002D>o<##E8002F>u <##EB0033>f<##EC0035>r<##ED0037>o<##EF0039>m <##F1003E>d<##F30040>u<##F40042>p<##F50044>i<##F70046>n<##F80048>g <##FB004D>t<##FC004F>h<##FE0051>i<##FF0053>s" to player
+    else:
+      if "%player's tool%" contains "Shulker Box":
+        set {_inventory.%player%} to inventory of player's tool
+        loop items in {_inventory.%player%}:
+          if "%name of loop-item%" is "<##CA0000>&lʜ<##D70015>&lᴇ<##E5002A>&lᴀ<##F2003E>&lʀ<##FF0053>&lᴛ":
+            send "<##CA0000>A <##CD0004>f<##CE0006>o<##CF0009>r<##D1000B>c<##D2000D>e <##D50011>i<##D60013>s <##D90017>s<##DA001A>t<##DC001C>o<##DD001E>p<##DE0020>p<##E00022>i<##E10024>n<##E20026>g <##E5002B>y<##E7002D>o<##E8002F>u <##EB0033>f<##EC0035>r<##ED0037>o<##EF0039>m <##F1003E>d<##F30040>u<##F40042>p<##F50044>i<##F70046>n<##F80048>g <##FB004D>t<##FC004F>h<##FE0051>i<##FF0053>s"
+            stop
+          else:
+            set {_item} to player's tool
+            give {_item} to player
+            stop
+      else:
+        if lore of player's tool contains "&9Undupeable":
+          send "<##CA0000>A <##CD0004>f<##CE0006>o<##CF0009>r<##D1000B>c<##D2000D>e <##D50011>i<##D60013>s <##D90017>s<##DA001A>t<##DC001C>o<##DD001E>p<##DE0020>p<##E00022>i<##E10024>n<##E20026>g <##E5002B>y<##E7002D>o<##E8002F>u <##EB0033>f<##EC0035>r<##ED0037>o<##EF0039>m <##F1003E>d<##F30040>u<##F40042>p<##F50044>i<##F70046>n<##F80048>g <##FB004D>t<##FC004F>h<##FE0051>i<##FF0053>s"
+        else:
+          if type of player's tool is dragon egg:
+            send "<##CA0000>A <##CD0004>f<##CE0006>o<##CF0009>r<##D1000B>c<##D2000D>e <##D50011>i<##D60013>s <##D90017>s<##DA001A>t<##DC001C>o<##DD001E>p<##DE0020>p<##E00022>i<##E10024>n<##E20026>g <##E5002B>y<##E7002D>o<##E8002F>u <##EB0033>f<##EC0035>r<##ED0037>o<##EF0039>m <##F1003E>d<##F30040>u<##F40042>p<##F50044>i<##F70046>n<##F80048>g <##FB004D>t<##FC004F>h<##FE0051>i<##FF0053>s"
+          else:
+            set {_item} to player's tool
+            give {_item} to player
