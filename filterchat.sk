@@ -1,0 +1,38 @@
+command /testfilter:
+    permission: op
+    trigger:
+        add "fuck" to {filter::*}
+
+command /wipefilter:
+    permission: op
+    trigger:
+        delete {filter::*}
+
+command /removeword [<text>]:
+    permission: op
+    trigger:
+        loop {filter::*}:
+            if loop-value is lowercase arg 1:
+                remove arg 1 from {filter::*}
+                send "&aRemoved word from filter" to player
+                stop
+            else:
+                continue
+        send "&cWord not found in filter" to player
+
+command /addword [<text>]:
+    permission: op
+    trigger:
+        add lowercase arg 1 to {filter::*}
+        send "&aAdded word to filter" to player
+
+on chat:
+    set {_msg} to lowercase message
+    set {_words::*} to {_msg} split at " "
+
+    loop {_words::*}:
+        loop {filter::*}:
+            if loop-value-1 is loop-value-2:
+                cancel event
+                send "&cYou may not send that message" to player
+                stop

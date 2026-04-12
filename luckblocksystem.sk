@@ -1,0 +1,152 @@
+on load:
+    if {chance} is not set:
+        set {chance} to 0
+
+command luckyblock:help:
+    permission: luckyblocks
+    trigger:
+        send "&cTesting" to player
+
+command luckyblock:gui:
+    permission: luckyblocks.gui
+    trigger:
+        set metadata "luckyblockgui" of player to a chest inventory with 3 rows named "<#EBEC8C>&lL<#EDEA7F>&lu<#EFE973>&lc<#F0E766>&lk<#F2E559>&ly <#F6E240>&lB<#F8E033>&ll<#FADE26>&lo<#FBDC19>&lc<#FDDB0D>&lk<#FFD900>&ls"
+        set slot 14 of metadata "luckyblockgui" of player to a grass block named "&7&lCheck Blocks"
+        set slot 12 of metadata "luckyblockgui" of player to oak sign named "&7&lUpdate Chance" with lore "&7Current lucky block chance: &a%{chance}% Percent"
+        open (metadata "luckyblockgui" of player) to player
+
+command luckyblock:addblock [<text>]:
+    permission: luckyblock.addblock
+    trigger:
+        if player's tool is air:
+            send "&cYou may not add air to this list"
+            stop
+        if type of player's tool is a block:
+            if arg 1 is set:
+                add "%type of player's tool%|%arg 1%" to {blocks::*}
+                if arg 1 is "low":
+                    send "&aAdded %player's tool% to gui at a level of: &a&lLOW" to player
+                else if arg 1 is "medium":
+                    send "&aAdded %player's tool% to gui at a level of: &e&lMEDIUM" to player
+                else if arg 1 is "high":
+                    send "&aAdded %player's tool% to gui at a level of: &c&lHIGH" to player
+                else:
+                    send "&cInvalid arguement"
+            else:
+                send "&cYou need to set the arguement" to player
+        else:
+            send "&cYou may only add blocks to this list" to player
+
+command luckyblock:debug:enabled:
+    permission: op
+    trigger:
+        if name of player is not "WhyHunted":
+            send "&4YOU MAY NOT ENABLE THIS MODE"
+        else:
+            set {debugmode} to true
+            send "&a[LuckyBlocks] Debug mode enabled%nl%&4(Debug mod is VERY glitchy and prone to errors)"
+
+command luckyblock:debug:setpriorty [<text>]:
+    permission: op
+    trigger:
+        if {debugmode} is not true:
+            send "&4You are not allowed to access this command"
+        else:
+            loop {blocks::*}:
+                set {_entry::*} to loop-value split at "|"
+                set {_block} to {_entry::1}
+                set {_priorty} to {_entry::2}
+                
+                if type of player's tool is {_block} parsed as item type:
+                    remove "%{_block}%|%{_priorty}%" from {blocks::*}
+                    add "%{_block}%|%arg 1%" to {blocks::*}
+            send "&e[LuckyBlocks] &a[DUBUG MODE] &ePriorty set" to player
+
+command luckyblock:resetlist:
+    permission: op
+    trigger:
+        delete {blocks::*}
+        send "&aReset list"
+
+command luckyblock:displaylist:
+    permission: op
+    trigger:
+        send "&9== BLOCKS DEBUG LIST ==" to player
+        loop {blocks::*}:
+            send "%loop-value%" to player
+
+on inventory click:
+    event-inventory = metadata "luckyblockgui" of player:
+        cancel event
+        event-slot = 12:
+            if player does not have permission "luckyblock.updatechance":
+                send "&c[LuckyBlocks] You require permission 'luckyblock.updatechance' to do this"
+            else:
+                close player's inventory
+                send "&aPlease enter new chance%nl%&7- Type 'cancel' to cancel"
+                set {setnewchance.%player%} to true
+        event-slot = 14:
+            set metadata "checkblocks" of player to a chest inventory with 3 rows named "&7&lCheck Blocks"
+            set {_checkslot} to 0
+            loop {blocks::*}:
+                set {_entry::*} to loop-value split at "|"
+                set {_block} to {_entry::1}
+                set {_priorty} to {_entry::2}
+                if {_priorty} is "low":
+                    set slot {_checkslot} of metadata "checkblocks" of player to {_block} parsed as item type named "&8&l%{_block}%" with lore "&aReward Level: &a&l%{_priorty}%"
+                else if {_priorty} is "medium":
+                    set slot {_checkslot} of metadata "checkblocks" of player to {_block} parsed as item type named "&8&l%{_block}%" with lore "&aReward Level: &e&l%{_priorty}%"
+                else if {_priorty} is "high":
+                    set slot {_checkslot} of metadata "checkblocks" of player to {_block} parsed as item type named "&8&l%{_block}%" with lore "&aReward Level: &c&l%{_priorty}%"
+                else:
+                    set slot {_checkslot} of metadata "checkblocks" of player to {_block} parsed as item type named "&8&l%{_block}%" with lore "&aReward Level: &4&lERROR"
+                add 1 to {_checkslot}
+            open (metadata "checkblocks" of player) to player
+
+on block break:
+    chance of {chance}:
+        loop {blocks::*}:
+            set {_entry::*} to loop-value split at "|"
+            set {_block} to {_entry::1}
+            set {_priorty} to {_entry::2}
+
+            if type of event-block is {_block} parsed as item type:
+                if {_priorty} is "low":
+                    set {_random} to a random integer between 1 and 32
+                    give {_random} of event-block to player
+                    send "&e&lLUCKY BLOCK: you found %{_random}% resources!" to player
+                else if {_priorty} is "medium":
+                    set {_random} to a random integer between 33 and 64
+                    give {_random} of event-block to player
+                    send "&e&lLUCKY BLOCK: you found %{_random}% resources!" to player
+                else if {_priorty} is "high":
+                    set {_random} to a random integer between 65 and 128
+                    give {_random} of event-block to player
+                    send "&e&lLUCKY BLOCK: you found %{_random}% resources!" to player
+                else:
+                    send "&4Crtical Error: Please report this error to an admin"
+
+on chat:
+    if {setnewchance.%player%} is true:
+        cancel event
+
+        set {_num} to message parsed as a number
+
+        if {_num} is set:
+            if {_num} >= 0:
+                if {_num} is between 0 and 100:
+                    send "&aNew percentage set"
+                    set {chance} to {_num}
+                    set {setnewchance.%player%} to false
+                    set slot 12 of metadata "luckyblockgui" of player to oak sign named "&7&lUpdate Chance" with lore "&7Current lucky block chance: &a%{chance}% Percent"
+                    open (metadata "luckyblockgui" of player) to player
+                else:
+                    send "&cNumber must be between 0 and 100" to player
+            else:
+                send "&cNumber must be positive" to player
+        else if message is "cancel":
+            send "&4Interaction Cancelled"
+            set {setnewchance.%player%} to false
+            open (metadata "luckyblockgui" of player) to player
+        else:
+            send "&cInvalid number please try again"

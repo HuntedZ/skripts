@@ -1,0 +1,23 @@
+command /lockchat:
+    permission: chat.lockchat
+    trigger:
+        if {chatlocked} is false:
+            set {chatlocked} to true
+            send "&c[Chat] Chat has been locked"
+            send "&c[Chat] Chat has been locked by %player%" to all players
+        else if {chatlocked} is true:
+            set {chatlocked} to false
+            send "&a[Chat] Chat has been unlocked"
+            send "&a[Chat] Chat has been unlocked by %player%" to all players
+
+on chat:
+    if {chatlocked} is true:
+        if player does not have permission "chat.bypasslock":
+            cancel event
+            send "&c[Chat] Chat is locked you may not send messages"
+
+command /clearchat:
+    permission: chat.clearchat
+    trigger:
+        loop 100 times:
+            send " " to all players
